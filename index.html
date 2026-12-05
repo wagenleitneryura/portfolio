@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Юра В. — дизайнер</title>
+<meta name="description" content="Юра В. — дизайнер. Логотипы, фирменный стиль, дизайн постов и сторис, визитки для малого бизнеса и экспертов.">
+<meta name="theme-color" content="#000000">
+<style>
+  /*
+    Шрифты лежат рядом с этим файлом, в папке fonts/:
+      fonts/coolvetica.woff2  — основной шрифт (Coolvetica)
+      fonts/narrow.woff2      — любой узкий шрифт для подписи и названий проектов
+    Пока файлов нет, сайт использует запасные шрифты.
+  */
+  @font-face {
+    font-family: "Coolvetica";
+    src: local("Coolvetica"), url("fonts/coolvetica.woff2") format("woff2");
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Narrow";
+    src: url("fonts/narrow.woff2") format("woff2");
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #000000;
+    --pink: #f4aac9;
+    --pink-soft: #c992ad;
+    --line: rgba(244, 170, 201, 0.3);
+    --fill: rgba(244, 170, 201, 0.06);
+    --display: "Coolvetica", "Helvetica Neue", Arial, sans-serif;
+    --narrow: "Narrow", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --pad: clamp(1.25rem, 4vw, 3.5rem);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { background: var(--bg); }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--pink);
+    font-family: var(--display);
+    font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.3rem);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 4px;
+  }
+
+  .wrap {
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: var(--pad);
+  }
+
+  /* ---------- Первый экран ---------- */
+
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--pad);
+    padding-block: var(--pad);
+  }
+
+  .hero-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    min-width: 0;
+  }
+
+  .name {
+    margin: 0;
+    font-weight: 400;
+    font-size: clamp(4.5rem, 15vw, 13rem);
+    line-height: 0.82;
+    letter-spacing: -0.03em;
+  }
+
+  .tagline {
+    margin: 0 0 1rem;
+    font-family: var(--narrow);
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+  }
+
+  .lead {
+    margin: 0 0 2rem;
+    max-width: 34rem;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1.2rem 0.5rem 0.5rem;
+    border: 1.5px solid var(--pink);
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .link:hover {
+    background: var(--pink);
+    color: #000;
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+
+  .icon svg { width: 1.4rem; height: 1.4rem; }
+
+  .photo {
+    align-self: end;
+    margin: 0;
+    aspect-ratio: 3 / 4;
+    border: 1.5px solid var(--line);
+    background: var(--fill);
+    overflow: hidden;
+  }
+
+  .photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ---------- Секции ---------- */
+
+  .section {
+    padding-block: clamp(3rem, 8vw, 7rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .section h2 {
+    margin: 0 0 2rem;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1;
+  }
+
+  .services {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .services li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 0.5rem 2rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .services li:last-child { border-bottom: 1px solid var(--line); }
+
+  .services h3 {
+    margin: 0;
+    font-weight: 400;
+    font-size: clamp(1.4rem, 2vw, 1.8rem);
+  }
+
+  .services p {
+    margin: 0;
+    max-width: 38rem;
+    color: var(--pink-soft);
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--pad);
+    margin: 0 0 2rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .project {
+    display: block;
+    text-decoration: none;
+  }
+
+  .frame {
+    display: block;
+    aspect-ratio: 4 / 3;
+    border: 1.5px solid var(--line);
+    background: var(--fill);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .project:hover .frame { border-color: var(--pink); }
+
+  .caption {
+    display: block;
+    margin-top: 0.75rem;
+    font-family: var(--narrow);
+    font-size: 1.35rem;
+  }
+
+  .more { margin: 0; }
+
+  .process {
+    max-width: 40rem;
+    margin: 0;
+  }
+
+  .contact .big {
+    display: inline-block;
+    margin-block: 0.5rem 1rem;
+    font-size: clamp(1.8rem, 6vw, 4.5rem);
+    line-height: 1;
+    word-break: break-word;
+  }
+
+  .contact p { margin: 0; max-width: 34rem; }
+
+  /* ---------- Мобильная версия ---------- */
+
+  @media (max-width: 760px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+    }
+
+    .photo {
+      aspect-ratio: 4 / 5;
+      max-height: 32rem;
+      width: 100%;
+    }
+
+    .services li { grid-template-columns: minmax(0, 1fr); }
+
+    .projects { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link, .frame { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+  <div class="hero-main">
+    <h1 class="name">Юра&nbsp;В.</h1>
+
+    <div>
+      <p class="tagline">дизайн - креатив - смм</p>
+      <p class="lead">Делаю логотипы, фирменный стиль и оформление соцсетей для малого бизнеса и экспертов. Чтобы выглядело аккуратно, запоминалось и работало.</p>
+
+      <ul class="links">
+        <li>
+          <a class="link" href="https://t.me/yura_wagenleitner" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 3 2 11l6.5 2.5L11 21l3-4.5 5.5 4z"/><path d="M8.5 13.5 22 3" stroke="#000" stroke-width="1.4" fill="none"/></svg>
+            </span>
+            Telegram
+          </a>
+        </li>
+        <li>
+          <a class="link" href="https://www.behance.net/yura_w" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true">Bē</span>
+            Behance
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Положи свою фотографию рядом с этим файлом под именем photo.jpg -->
+  <figure class="photo">
+    <img src="photo.jpg" alt="Юра В." onerror="this.remove()">
+  </figure>
+</header>
+
+<main>
+  <section class="section">
+    <div class="wrap">
+      <h2>Что делаю</h2>
+      <ul class="services">
+        <li>
+          <h3>Логотипы</h3>
+          <p>Простые и запоминающиеся, с файлами для сайта и печати.</p>
+        </li>
+        <li>
+          <h3>Брендинг</h3>
+          <p>Цвета, шрифты и правила, чтобы всё выглядело единообразно.</p>
+        </li>
+        <li>
+          <h3>Посты и сторис</h3>
+          <p>Единый стиль и шаблоны, которые легко вести дальше.</p>
+        </li>
+        <li>
+          <h3>Визитки</h3>
+          <p>Макеты под печать.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Проекты</h2>
+
+      <!--
+        Положи картинки проектов в папку projects/ с этими именами:
+        logo.jpg, branding.jpg, social.jpg, cards.jpg
+        Пока картинок нет, на месте остаются пустые рамки.
+        Карточки логотипов, брендинга и визиток ведут на отдельные проекты на Behance,
+        «Посты и сторис» пока на профиль. Когда выложишь этот кейс, замени её href на ссылку проекта.
+      -->
+      <ul class="projects">
+        <li>
+          <a class="project" href="https://www.behance.net/gallery/259496231/Logo-collection-kollekcija-logotipov" target="_blank" rel="noopener">
+            <span class="frame"><img src="projects/logo.jpg" alt="" onerror="this.remove()"></span>
+            <span class="caption">Подборка логотипов</span>
+          </a>
+        </li>
+        <li>
+          <a class="project" href="https://www.behance.net/gallery/258335463/Posle-Zavtra-Brandshtp-for-a-Second-Chance-Grocery" target="_blank" rel="noopener">
+            <span class="frame"><img src="projects/branding.jpg" alt="" onerror="this.remove()"></span>
+            <span class="caption">Брендинг магазина «После Завтра» (концепт)</span>
+          </a>
+        </li>
+        <li>
+          <a class="project" href="https://www.behance.net/yura_w" target="_blank" rel="noopener">
+            <span class="frame"><img src="projects/social.jpg" alt="" onerror="this.remove()"></span>
+            <span class="caption">Посты и сторис</span>
+          </a>
+        </li>
+        <li>
+          <a class="project" href="https://www.behance.net/gallery/259505499/podborka-vizitok" target="_blank" rel="noopener">
+            <span class="frame"><img src="projects/cards.jpg" alt="" onerror="this.remove()"></span>
+            <span class="caption">Визитки</span>
+          </a>
+        </li>
+      </ul>
+
+      <p class="more">Больше работ на <a href="https://www.behance.net/yura_w" target="_blank" rel="noopener">Behance</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Как работаю</h2>
+      <p class="process">Сначала обсуждаем задачу и примеры, которые вам нравятся. Потом показываю варианты, вношу правки и отдаю готовые файлы. Не пропадаю и держу в курсе на каждом этапе.</p>
+    </div>
+  </section>
+
+  <section class="section contact">
+    <div class="wrap">
+      <h2>Написать</h2>
+      <a class="big" href="https://t.me/yura_wagenleitner" target="_blank" rel="noopener">@yura_wagenleitner</a>
+      <p>Напишите, что нужно, и я отвечу со сроками и стоимостью.</p>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
